@@ -47,6 +47,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http,JwtUtils jwtUtils,AuthenticationManager authenticationManager) throws Exception {
         JwtAuthenticationFilter jwtAuthenticationFilter=new JwtAuthenticationFilter(authenticationManager,jwtUtils);
         jwtValidationFilter jwtValidationFilter=new jwtValidationFilter(authenticationManager);
+        JwtRefreshFilter jwtRefreshFilter=new JwtRefreshFilter(authenticationManager,jwtUtils);
         return http.authorizeHttpRequests(auth -> auth
                         .requestMatchers("/api/v1/auth/**").permitAll()
                         .anyRequest().authenticated())
@@ -54,6 +55,7 @@ public class SecurityConfig {
                 .csrf(csrf->csrf.disable())
                 .addFilterBefore(jwtAuthenticationFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterAfter(jwtValidationFilter, JwtAuthenticationFilter.class)
+                .addFilterAfter(jwtRefreshFilter, jwtValidationFilter.class)
                 .build();
     }
 
