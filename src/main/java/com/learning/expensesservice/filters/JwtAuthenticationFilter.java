@@ -5,6 +5,7 @@ import com.learning.expensesservice.dto.request.LoginRequest;
 import com.learning.expensesservice.util.JwtUtils;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
+import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -41,6 +42,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         if(authenticationResult.isAuthenticated()){
             String generateToken = jwtUtils.generateToken(authenticationResult.getName(), 15l);
             response.setHeader("Authorization", "Bearer " + generateToken);
+
+            String refreshToken = jwtUtils.generateToken(authenticationResult.getName(), 7 * 24 * 60l);
+            Cookie cookie = new Cookie("refreshToken", refreshToken);
+            cookie.setHttpOnly(true);
+            cookie.setSecure(true);
+            cookie.setMaxAge(7 * 24 * 60);
+            cookie.setPath("/refresh-token");
+            response.addCookie(cookie);
         }
     }
 }
