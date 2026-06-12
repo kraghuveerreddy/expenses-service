@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 import java.util.UUID;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/expenses")
 @Tag(name = "ITEM API", description = "Operations related to ITEMS")
@@ -50,6 +52,7 @@ public class ItemController {
             produces = {MediaType.APPLICATION_JSON_VALUE, MediaType.APPLICATION_XML_VALUE}
     )
     public ResponseEntity<Long> addItem(@Valid @RequestBody RequestDto requestDto) {
+        log.info("Received request for add item RequestDto {}", requestDto);
         Long id = itemService.addItem(requestDto);
         return ResponseEntity.status(HttpStatus.CREATED).body(id);
     }
