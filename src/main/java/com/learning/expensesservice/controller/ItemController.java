@@ -116,6 +116,7 @@ public class ItemController {
     @ApiResponse(responseCode = "404", description = "Item Not Found")
     @GetMapping("/getItem/{id}")
     public ResponseEntity<?> getItem(@Parameter(description = "Item ID to be Fetch") @PathVariable Long id) {
+        log.info("Request received to getItem by id {}", id);
         ResponseDto responseDto = itemService.getItem(id);
         return ResponseEntity.status(HttpStatus.OK).body(responseDto);
     }
