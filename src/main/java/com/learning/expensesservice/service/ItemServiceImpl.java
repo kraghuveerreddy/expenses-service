@@ -7,10 +7,14 @@ import com.learning.expensesservice.entity.Item;
 import com.learning.expensesservice.exception.ItemNotFoundException;
 import com.learning.expensesservice.mapper.ItemMapper;
 import com.learning.expensesservice.repository.ItemRepository;
+
+import lombok.extern.slf4j.Slf4j;
+
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+@Slf4j
 @Service
 public class ItemServiceImpl implements ItemService {
 
@@ -24,6 +28,7 @@ public class ItemServiceImpl implements ItemService {
     public Long addItem(RequestDto requestDto) {
         Item item = ItemMapper.convertToItem(requestDto);
         Item savedItem = itemRepository.save(item);
+        log.info("Item added successfully: {}", savedItem.getId());
         return savedItem.getId();
     }
 
@@ -68,7 +73,6 @@ public class ItemServiceImpl implements ItemService {
         return new BalanceSheet(
                 list,
                 spent,
-                balance
-        );
+                balance);
     }
 }
